@@ -1,0 +1,343 @@
+{
+  "cpu_tiers": {
+    "A": {
+      "label": "等級 A — 高階",
+      "examples": "Intel i5 13–14代、i7/i9 12-14代、Ryzen 7000/9000 系列",
+      "mouse_polling_rate": "2000Hz 或 4000Hz",
+      "mouse_polling_note": "高階 CPU 可承受高回報率的額外運算，2000Hz 以上可進一步降低輸入延遲。"
+    },
+    "B": {
+      "label": "等級 B — 中階",
+      "examples": "Intel i3 12-14代、i5 10–12代、Ryzen 3000/5000 系列",
+      "mouse_polling_rate": "1000Hz",
+      "mouse_polling_note": "中階 CPU 以 1000Hz 為最佳平衡點，過高回報率會佔用額外 CPU 資源，反而影響 FPS 穩定性。"
+    },
+    "C": {
+      "label": "等級 C — 低階/舊款",
+      "examples": "Intel i5 9代以前、Ryzen 2000 以前，或一般文書入門款",
+      "mouse_polling_rate": "500Hz",
+      "mouse_polling_note": "低階 CPU 在資源緊張時，高回報率將加重負擔。建議降至 500Hz 以確保幀率穩定。"
+    }
+  },
+  "categories": [
+    { "id": "nvidia", "label": "NVIDIA 控制面板", "icon": "⚡" },
+    { "id": "cs2_ingame", "label": "CS2 遊戲內影像設定", "icon": "🎯" },
+    { "id": "launch_options", "label": "Steam 啟動選項", "icon": "🚀" }
+  ],
+  "settings": [
+    {
+      "id": "nvidia_power",
+      "category": "nvidia",
+      "name": "電源管理模式",
+      "path": "管理 3D 設定 → 全域設定 → 電源管理模式",
+      "value": "慣用的最大效能",
+      "description": "強制 GPU 持續以最高頻率運行，避免動態降頻導致的幀時間抖動。這是最重要的 NVIDIA 設定。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "nvidia_vsync",
+      "category": "nvidia",
+      "name": "垂直同步",
+      "path": "管理 3D 設定 → 全域設定 → 垂直同步",
+      "value": "關閉",
+      "description": "關閉 NVIDIA 驅動端的垂直同步，消除 GPU 層面的幀緩衝延遲。需搭配遊戲內設定同步關閉。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "nvidia_ll",
+      "category": "nvidia",
+      "name": "低延遲模式",
+      "path": "管理 3D 設定 → 全域設定 → 低延遲模式",
+      "value_by_mode": {
+        "extreme_fps": "超高",
+        "stable_priority": "開啟"
+      },
+      "description": "強制 GPU 幀佇列最小化，直接降低渲染延遲。「超高」效果最強但輕微增加 CPU 負擔；「開啟」更保守。",
+      "high_cpu_load": true,
+      "conflicts": [],
+      "warning_for_tiers": ["C"],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "nvidia_tf_quality",
+      "category": "nvidia",
+      "name": "紋理過濾 - 品質",
+      "path": "管理 3D 設定 → 全域設定 → 紋理過濾 - 品質",
+      "value": "高效能",
+      "description": "使用最快的紋理過濾演算法，以幾乎無感知的畫質損失換取更高效能。競技場景中完全可接受。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "nvidia_fxaa",
+      "category": "nvidia",
+      "name": "平滑處理 - FXAA",
+      "path": "管理 3D 設定 → 全域設定 → 平滑處理 - FXAA",
+      "value": "關閉",
+      "description": "FXAA 會增加畫面模糊感並消耗多餘資源，在競技射擊遊戲中應強制關閉。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "nvidia_shader_cache",
+      "category": "nvidia",
+      "name": "著色器快取大小",
+      "path": "管理 3D 設定 → 全域設定 → 著色器快取大小",
+      "value": "無限制 (或 10 GB)",
+      "description": "確保 CS2 著色器能完整快取，避免因空間不足而在對局中重新編譯，導致短暫卡頓 (Stutter)。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "nvidia_bg_fps",
+      "category": "nvidia",
+      "name": "背景應用程式最大畫面播放速率",
+      "path": "管理 3D 設定 → 全域設定 → 背景應用程式最大畫面播放速率",
+      "value": "20 FPS",
+      "description": "限制背景程式的 GPU 佔用，確保 GPU 資源優先分配給前景遊戲使用。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "cs2_fullscreen",
+      "category": "cs2_ingame",
+      "name": "顯示模式",
+      "path": "CS2 設定 → 影像 → 視訊 → 顯示模式",
+      "value": "全螢幕",
+      "description": "全螢幕模式讓 GPU 以「獨占」方式控制顯示輸出，旁路 Windows DWM 合成器，達到理論最低延遲。",
+      "high_cpu_load": false,
+      "conflicts": ["launch_windowed"],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "cs2_vsync",
+      "category": "cs2_ingame",
+      "name": "等待垂直同步",
+      "path": "CS2 設定 → 影像 → 增階影像 → 等待垂直同步",
+      "value": "已停用",
+      "description": "遊戲內的垂直同步會大幅增加系統延遲，競技模式必須絕對停用。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "cs2_msaa",
+      "category": "cs2_ingame",
+      "name": "多重採樣抗鋸齒模式",
+      "path": "CS2 設定 → 影像 → 增階影像 → 多重採樣抗鋸齒模式",
+      "value_by_mode": {
+        "extreme_fps": "無",
+        "stable_priority": "2X MSAA"
+      },
+      "description": "極致幀數模式關閉以換取最高 FPS；穩定優先用 2X 在畫質清晰度與穩定間取得平衡。",
+      "high_cpu_load": true,
+      "conflicts": [],
+      "warning_for_tiers": ["C"],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "cs2_shadow",
+      "category": "cs2_ingame",
+      "name": "全域陰影品質",
+      "path": "CS2 設定 → 影像 → 增階影像 → 全域陰影品質",
+      "value": "低",
+      "description": "降低陰影解析度可獲得顯著 FPS 提升。競技場景對戰術判斷影響甚微，設低無礙。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "cs2_texture",
+      "category": "cs2_ingame",
+      "name": "模型 / 紋理細節",
+      "path": "CS2 設定 → 影像 → 增階影像 → 模型 / 紋理細節",
+      "value_by_mode": {
+        "extreme_fps": "低",
+        "stable_priority": "中"
+      },
+      "description": "主要影響 VRAM 占用量。設「中」維持視覺清晰度；若顯示卡記憶體較小，建議設「低」。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "cs2_effects",
+      "category": "cs2_ingame",
+      "name": "粒子細節",
+      "path": "CS2 設定 → 影像 → 增階影像 → 粒子細節",
+      "value": "低",
+      "description": "降低煙霧、爆炸等粒子特效的渲染複雜度，能有效避免交火時的突然掉幀。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "cs2_shader_detail",
+      "category": "cs2_ingame",
+      "name": "著色器細節",
+      "path": "CS2 設定 → 影像 → 增階影像 → 著色器細節",
+      "value": "低",
+      "description": "降低材質光影計算複雜度，減少 GPU 每幀工作量。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "cs2_ao",
+      "category": "cs2_ingame",
+      "name": "環境遮蔽",
+      "path": "CS2 設定 → 影像 → 增階影像 → 環境遮蔽",
+      "value": "已停用",
+      "description": "環境遮蔽會額外消耗處理資源。競技場合對索敵無實質幫助，建議停用。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "cs2_reflex",
+      "category": "cs2_ingame",
+      "name": "NVIDIA Reflex 低延遲",
+      "path": "CS2 設定 → 影像 → 增階影像 → NVIDIA Reflex 低延遲",
+      "value_by_mode": {
+        "extreme_fps": "已啟用 + 提升",
+        "stable_priority": "已啟用"
+      },
+      "description": "「已啟用 + 提升」能將系統延遲壓至極限，但對 GPU 負擔略高。「已啟用」則提供平衡效能。僅限 NVIDIA 顯示卡用戶。",
+      "high_cpu_load": true,
+      "conflicts": [],
+      "warning_for_tiers": ["C"],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "cs2_fps_max",
+      "category": "cs2_ingame",
+      "name": "幀率上限",
+      "path": "CS2 主控台 → 輸入指令",
+      "value_by_mode": {
+        "extreme_fps": "fps_max 0 （無限制）",
+        "stable_priority": "fps_max [螢幕刷新率 × 1.1]"
+      },
+      "description": "極致幀數模式下解除限制；穩定優先模式建議設為刷新率的 110%，避免 GPU 負載 100% 造成卡頓。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "launch_novid",
+      "category": "launch_options",
+      "name": "-novid",
+      "path": "Steam → 右鍵 CS2 → 內容 → 一般 → 啟動選項",
+      "value": "-novid",
+      "description": "跳過啟動動畫。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "launch_console",
+      "category": "launch_options",
+      "name": "-console",
+      "path": "Steam → 右鍵 CS2 → 內容 → 一般 → 啟動選項",
+      "value": "-console",
+      "description": "啟動時自動開啟開發者主控台。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "launch_nojoy",
+      "category": "launch_options",
+      "name": "-nojoy",
+      "path": "Steam → 右鍵 CS2 → 內容 → 一般 → 啟動選項",
+      "value": "-nojoy",
+      "description": "停用搖桿驅動，釋放額外資源。",
+      "high_cpu_load": false,
+      "conflicts": [],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "launch_fullscreen",
+      "category": "launch_options",
+      "name": "-fullscreen",
+      "path": "Steam → 右鍵 CS2 → 內容 → 一般 → 啟動選項",
+      "value": "-fullscreen",
+      "description": "強制全螢幕啟動。",
+      "high_cpu_load": false,
+      "conflicts": ["launch_windowed"],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "launch_windowed",
+      "category": "launch_options",
+      "name": "-windowed (視窗模式)",
+      "path": "Steam → 右鍵 CS2 → 內容 → 一般 → 啟動選項",
+      "value": "-windowed",
+      "description": "以視窗模式啟動，不建議於競賽場合使用。",
+      "high_cpu_load": false,
+      "conflicts": ["launch_fullscreen", "cs2_fullscreen"],
+      "warning_for_tiers": [],
+      "modes": ["extreme_fps", "stable_priority"],
+      "tiers": ["A", "B", "C"]
+    },
+    {
+      "id": "launch_high",
+      "category": "launch_options",
+      "name": "-high (高優先權)",
+      "path": "Steam → 右鍵 CS2 → 內容 → 一般 → 啟動選項",
+      "value": "-high",
+      "description": "以高優先權執行 CS2，低階 CPU 可能造成不穩定。",
+      "high_cpu_load": true,
+      "conflicts": [],
+      "warning_for_tiers": ["C"],
+      "modes": ["extreme_fps"],
+      "tiers": ["A", "B", "C"]
+    }
+  ]
+}
